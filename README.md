@@ -136,6 +136,7 @@ Each milestone is a date by which a result can be checked with a plain yes or no
 | **Real-time** | WebSockets (live updates for kitchen and service) |
 | **Auth & security** | JWT, password hashing, role-based middleware, CORS |
 | **Database** | [MySQL 8.0](https://www.mysql.com/) |
+| **Tooling** | [pnpm](https://pnpm.io/) (package manager), [Biome](https://biomejs.dev/) (linter + formatter) |
 
 | Already known in the team | New for the team |
 | :--- | :--- |
@@ -155,8 +156,7 @@ Each milestone is a date by which a result can be checked with a plain yes or no
 ```text
 TableTap/
 ├── .github/workflows/ci.yml    # CI: lint, format check, client build
-├── eslint.config.mjs           # ESLint configuration (client + server)
-├── .prettierrc.json            # Prettier configuration (client + server)
+├── biome.json                  # Biome lint + format configuration (client + server)
 ├── LICENSE                     # MIT license
 ├── README.md                   # Project overview (this file)
 ├── docs/                       # Project documentation (see docs/README.md)
@@ -195,6 +195,7 @@ TableTap/
 
 - [Git](https://git-scm.com/)
 - [Node.js](https://nodejs.org/) v20 or newer
+- [pnpm](https://pnpm.io/installation) (version pinned in each `package.json`)
 - A running [MySQL](https://www.mysql.com/) 8.0 instance (needed once the backend is implemented)
 
 ### Installation
@@ -208,26 +209,26 @@ cd TableTap
 
 ```bash
 cd client
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 The client runs at [http://localhost:3000](http://localhost:3000).
 
 | Script | Description |
 | :--- | :--- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build |
-| `npm run start` | Serve the production build |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Format all files with Prettier |
-| `npm run format:check` | Check formatting without changing files |
+| `pnpm dev` | Start the development server |
+| `pnpm build` | Create a production build |
+| `pnpm start` | Serve the production build |
+| `pnpm lint` | Lint with Biome |
+| `pnpm format` | Format all files with Biome |
+| `pnpm format:check` | Check formatting without changing files |
 
 ### Backend
 
 ```bash
 cd server
-npm install
+pnpm install
 ```
 
 > The backend currently only contains the folder structure and its dependencies. Start scripts, environment variables (`.env`) and database setup will be documented here as soon as they are implemented.
@@ -250,7 +251,7 @@ This section is updated at the end of every sprint.
 
 - [x] Project idea chosen and pitched (TableTap over ParkPilot and LernNetz)
 - [x] Repository structure with `client/` and `server/`
-- [x] Next.js client with TypeScript, ESLint and Tailwind CSS
+- [x] Next.js client with TypeScript, Biome and Tailwind CSS
 - [x] Server dependencies installed (Express, mysql2, TypeScript) and folder structure created
 - [x] `.gitignore`, MIT license and project documentation
 
@@ -303,7 +304,7 @@ Detailed documentation (architecture, database, API, sprints, meeting notes) liv
    ```
 4. **Open a pull request** and briefly describe what changed and why.
 
-Before opening a pull request, make sure `npm run lint` and `npm run format:check` pass in both `client/` and `server/`, and `npm run build` passes in `client/`. Use `npm run format` to fix formatting. GitHub Actions runs the same checks on every push and pull request.
+Before opening a pull request, make sure `pnpm lint` and `pnpm format:check` pass in both `client/` and `server/`, and `pnpm build` passes in `client/`. Use `pnpm format` to fix formatting. GitHub Actions runs the same checks on every push and pull request.
 
 ---
 
